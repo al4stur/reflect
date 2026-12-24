@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
 
 export interface Step {
   key: string;
@@ -7,8 +8,8 @@ export interface Step {
 }
 
 /**
- * Scroll-told scene: one short statement per screen on one side,
- * a pinned visual on the other that reacts to the active statement.
+ * A pinned scene, like Aurora's: the text and the panel stay still while you scroll,
+ * and each statement blurs out as the next one blurs in. Dots show where you are.
  */
 export function Steps({
   steps,
@@ -21,31 +22,63 @@ export function Steps({
   intro?: ReactNode;
   side?: 'left' | 'right';
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
-  const refs = useRef<(HTMLDivElement | null)[]>([]);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
 
-  useEffect(() => {
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(Number((e.target as HTMLElement).dataset.i))),
-      { rootMargin: '-62% 0px -36% 0px' },
-    );
-    refs.current.forEach((el) => el && io.observe(el));
-    return () => io.disconnect();
-  }, []);
+  useMotionValueEvent(scrollYProgress, 'change', (v) => {
+    const i = Math.min(steps.length - 1, Math.max(0, Math.floor(v * steps.length)));
+    setActive((prev) => (prev === i ? prev : i));
+  });
+
+  // Jump to a step by scrolling to the middle of its slice of the section.
+  const goTo = (i: number) => {
+    const el = ref.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const travel = el.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: top + ((i + 0.5) / steps.length) * travel, behavior: reduce ? 'auto' : 'smooth' });
+  };
+
+  const s = steps[active];
+  const swap = reduce
+    ? { initial: { opacity: 1 }, animate: { opacity: 1 }, exit: { opacity: 1 } }
+    : {
+        initial: { opacity: 0, y: 14, filter: 'blur(10px)' },
+        animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
+        exit: { opacity: 0, y: -10, filter: 'blur(10px)' },
+      };
 
   return (
-    <div className={`steps steps--${side}`}>
-      <div className="steps__media">
-        <div className="steps__sticky">{media(active)}</div>
-      </div>
-      <div className="steps__text">
-        {intro && <div className="steps__intro">{intro}</div>}
-        {steps.map((s, i) => (
-          <div key={s.key} data-i={i} ref={(el) => (refs.current[i] = el)} className={`step ${i === active ? 'is-active' : ''}`}>
-            <h3 className="headline step__title">{s.title}</h3>
-            {s.body && <p className="body step__body">{s.body}</p>}
+    <div ref={ref} className={`steps steps--${side}`} style={{ '--n': steps.length } as CSSProperties}>
+      <div className="steps__sticky">
+        <div className="steps__text">
+          {intro && <div className="steps__intro">{intro}</div>}
+          <div className="steps__swap" aria-live="polite">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div key={s.key} className="step" {...swap} transition={{ duration: 0.45, ease: [0.2, 0.7, 0.1, 1] }}>
+                <h3 className="headline step__title">{s.title}</h3>
+                {s.body && <p className="body step__body">{s.body}</p>}
+              </motion.div>
+            </AnimatePresence>
           </div>
-        ))}
+        </div>
+        <div className="steps__media">
+          {media(active)}
+          <ol className="steps__dots" aria-label="Steps">
+            {steps.map((st, i) => (
+              <li key={st.key}>
+                <button
+                  className={i === active ? 'is-active' : undefined}
+                  aria-current={i === active ? 'step' : undefined}
+                  aria-label={`Step ${i + 1} of ${steps.length}`}
+                  onClick={() => goTo(i)}
+                />
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </div>
   );
