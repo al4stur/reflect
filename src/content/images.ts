@@ -18,6 +18,7 @@ for (const [path, url] of Object.entries(files)) {
 
 export const remote: Record<string, { id: string; by: string; w: number }> = {
   'hero-bg': { id: '1787421295573-d99b4b43cf25', by: 'sofia inductgroup', w: 2000 },
+  room: { id: '1771610947362-ade3a22642f2', by: 'Clay Banks', w: 1800 },
   closet: { id: '1774301211236-dab64d553241', by: 'Ashish R. Mishra', w: 1600 },
   store: { id: '1767968037382-8eb9c564339f', by: 'Polina Kuzovkova', w: 1600 },
   'persona-collector': { id: '1652590480678-ad2baa51f76c', by: 'Adele Shafiee', w: 900 },

@@ -6,9 +6,9 @@ import { Steps } from '../components/Steps';
 import { MirrorSimulator } from '../sim/MirrorSimulator';
 
 const sources = [
-  { name: 'Pinterest', status: 'Works today', body: 'You approve access to your boards.', ok: true },
-  { name: 'Instagram', status: 'Closed since Dec 2024', body: 'No API for personal accounts. Workaround: upload your own data export.', ok: false },
-  { name: 'You', status: 'Always works', body: 'Screenshots, photos, or just tell it.', ok: true },
+  { name: 'Pinterest', status: 'Works today', ok: true },
+  { name: 'Instagram', status: 'Closed. Upload your export instead', ok: false },
+  { name: 'You', status: 'Always works', ok: true },
 ];
 
 const profile = [
@@ -63,11 +63,10 @@ export function Behind() {
             <li key={s.name} className={s.ok ? '' : 'is-closed'}>
               <span className="sources__name">{s.name}</span>
               <span className="sources__status">{s.status}</span>
-              <span className="sources__body">{s.body}</span>
             </li>
           ))}
         </ul>
-        <p className="note"><Claim kind="research">Checked Dec 2026</Claim> Policies change. Re-check before building.</p>
+        <p className="note"><Claim kind="research">Checked Dec 2026</Claim></p>
       </div>
 
       <MirrorSimulator />

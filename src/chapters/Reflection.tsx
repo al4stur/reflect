@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { ChapterMark } from '../components/ChapterMark';
 import { Claim } from '../components/Claim';
-import { MirrorObject, type MirrorPart } from '../components/MirrorObject';
-import { RoomScene } from '../components/RoomScene';
+import { RealMirror, type MirrorPart } from '../components/RealMirror';
+import { photo } from '../content/images';
 import { Panel } from '../components/Panel';
 import { Glass } from '../components/Glass';
 import { Steps } from '../components/Steps';
@@ -24,15 +24,20 @@ export function Reflection() {
         <p className="body">Just glass, until you touch it.</p>
       </div>
 
-      <RoomScene />
-
       <Steps
         steps={parts.map((p) => ({ key: p.id, title: p.title, body: p.body }))}
         side="left"
         media={(i) => (
-          <Panel tone="linen" className="reflection__panel">
+          <Panel tone="linen" slot="room" className="reflection__panel">
             <div className="reflection__object">
-              <MirrorObject active={parts[i].id} />
+              <RealMirror
+                reflection={photo('room')}
+                active={parts[i].id}
+                cameraOn={parts[i].id === 'light'}
+                shutterClosed={parts[i].id === 'shutter'}
+              >
+                {parts[i].id === 'display' && <p className="reflection__glasstext">Oat knit + wide trousers?</p>}
+              </RealMirror>
             </div>
             <Glass id={i} className="reflection__card">{parts[i].card}</Glass>
           </Panel>

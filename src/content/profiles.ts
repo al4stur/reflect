@@ -16,6 +16,8 @@ export interface WardrobeItem {
 
 export interface Profile {
   id: string;
+  /** The photo shown as your reflection, and which owned item you're wearing in it. */
+  look: { photo: string; wearing: string };
   name: string;
   /** How this person's saves would read to a stranger. */
   saves: string;
@@ -29,6 +31,7 @@ export interface Profile {
 export const profiles: Profile[] = [
   {
     id: 'archive',
+    look: { photo: 'pin-07', wearing: 'a4' },
     name: 'Quiet archive',
     saves: 'Scans of ’70s Milanese menswear, museum staff uniforms, long coats photographed from behind.',
     palette: ['#3A3A38', '#C9BFAE', '#EDE8DE', '#2B3448'],
@@ -41,7 +44,7 @@ export const profiles: Profile[] = [
       { id: 'a1', name: 'charcoal wide trousers', slot: 'bottom', shape: 'trousers', color: '#3B3B3B', tags: ['tailored wool', 'muted neutrals', 'long lines'] },
       { id: 'a2', name: 'oat crewneck knit', slot: 'top', shape: 'knit', color: '#CDBFA8', tags: ['heavy knit', 'muted neutrals'] },
       { id: 'a3', name: 'white poplin shirt', slot: 'top', shape: 'shirt', color: '#F2F0EA', tags: ['crisp cotton', 'muted neutrals'] },
-      { id: 'a4', name: 'navy overcoat', slot: 'outer', shape: 'coat', color: '#27304A', tags: ['tailored wool', 'long lines'] },
+      { id: 'a4', name: 'long black trench', slot: 'outer', shape: 'coat', color: '#1d1d1f', tags: ['tailored wool', 'long lines'] },
       { id: 'a5', name: 'brown loafers', slot: 'shoes', shape: 'shoes', color: '#5A3A28', tags: ['loafers', 'muted neutrals'] },
       { id: 'a6', name: 'olive chore jacket', slot: 'outer', shape: 'jacket', color: '#59604A', tags: ['utility pockets'] },
       { id: 'a7', name: 'cobalt sweater (a gift)', slot: 'top', shape: 'knit', color: '#2350C8', tags: ['color block', 'heavy knit'] },
@@ -51,6 +54,7 @@ export const profiles: Profile[] = [
   },
   {
     id: 'utility',
+    look: { photo: 'pin-09', wearing: 'b2' },
     name: 'Soft utility',
     saves: 'Field jackets, hiking gear worn in cities, workwear catalogs, a lot of olive.',
     palette: ['#59604A', '#D9C9A3', '#2E2E2B', '#E07A2E'],
@@ -61,7 +65,7 @@ export const profiles: Profile[] = [
     },
     wardrobe: [
       { id: 'b1', name: 'olive cargo trousers', slot: 'bottom', shape: 'trousers', color: '#5E6449', tags: ['utility pockets', 'earth tones', 'relaxed fit'] },
-      { id: 'b2', name: 'sand chore jacket', slot: 'outer', shape: 'jacket', color: '#CDB98F', tags: ['utility pockets', 'earth tones'] },
+      { id: 'b2', name: 'green field jacket', slot: 'outer', shape: 'jacket', color: '#55603f', tags: ['utility pockets', 'earth tones'] },
       { id: 'b3', name: 'washed black tee', slot: 'top', shape: 'tee', color: '#2E2E2B', tags: ['relaxed fit'] },
       { id: 'b4', name: 'grey shell jacket', slot: 'outer', shape: 'jacket', color: '#8A8E8C', tags: ['technical fabric', 'relaxed fit'] },
       { id: 'b5', name: 'brown trail shoes', slot: 'shoes', shape: 'shoes', color: '#6B4A33', tags: ['chunky soles', 'earth tones'] },
@@ -72,6 +76,7 @@ export const profiles: Profile[] = [
   },
   {
     id: 'romantic',
+    look: { photo: 'pin-10', wearing: 'c1' },
     name: 'Gallery romantic',
     saves: 'Slip dresses at openings, lace against velvet, ballet flats, rooms lit by one lamp.',
     palette: ['#E9DFD3', '#5B1F2A', '#1E1E22', '#C9C3C7'],
@@ -81,7 +86,7 @@ export const profiles: Profile[] = [
       'ballet flats': 0.5, 'oversized': 0.3, 'color block': 0.1, 'utility pockets': 0.05,
     },
     wardrobe: [
-      { id: 'c1', name: 'black slip dress', slot: 'dress', shape: 'dress', color: '#1E1E22', tags: ['slip silhouettes', 'dark romance'] },
+      { id: 'c1', name: 'white slip dress', slot: 'dress', shape: 'dress', color: '#ece6dc', tags: ['slip silhouettes', 'delicate details'] },
       { id: 'c2', name: 'cream lace blouse', slot: 'top', shape: 'shirt', color: '#EDE3D4', tags: ['sheer', 'delicate details'] },
       { id: 'c3', name: 'burgundy velvet skirt', slot: 'bottom', shape: 'skirt', color: '#5B1F2A', tags: ['dark romance', 'slip silhouettes'] },
       { id: 'c4', name: 'long black coat', slot: 'outer', shape: 'coat', color: '#232326', tags: ['dark romance'] },
@@ -93,6 +98,7 @@ export const profiles: Profile[] = [
   },
   {
     id: 'weekend',
+    look: { photo: 'persona-experimenter', wearing: 'd3' },
     name: 'Loud weekend',
     saves: 'Color-blocked knits, Copenhagen street style, platform sneakers, cartoonish proportions.',
     palette: ['#2350C8', '#E8452C', '#F2D64B', '#F6EFE4'],
@@ -104,7 +110,7 @@ export const profiles: Profile[] = [
     wardrobe: [
       { id: 'd1', name: 'cobalt striped knit', slot: 'top', shape: 'knit', color: '#2350C8', tags: ['graphic knits', 'color block'] },
       { id: 'd2', name: 'tomato wide pants', slot: 'bottom', shape: 'trousers', color: '#E8452C', tags: ['color block', 'relaxed fit'] },
-      { id: 'd3', name: 'lemon cardigan', slot: 'outer', shape: 'jacket', color: '#F2D64B', tags: ['playful', 'graphic knits'] },
+      { id: 'd3', name: 'yellow jacket', slot: 'outer', shape: 'jacket', color: '#F2C531', tags: ['playful', 'graphic knits'] },
       { id: 'd4', name: 'white boxy tee', slot: 'top', shape: 'tee', color: '#F6EFE4', tags: ['relaxed fit'] },
       { id: 'd5', name: 'platform sneakers', slot: 'shoes', shape: 'shoes', color: '#F0F0EA', tags: ['platform soles', 'playful'] },
       { id: 'd6', name: 'green pleated skirt', slot: 'bottom', shape: 'skirt', color: '#2F8A57', tags: ['playful', 'color block'] },

@@ -3,8 +3,7 @@ import { site } from '../content/site';
 import { photo } from '../content/images';
 import { Panel } from '../components/Panel';
 import { Glass } from '../components/Glass';
-import { MirrorObject } from '../components/MirrorObject';
-import { MirrorPhoto } from '../components/MirrorPhoto';
+import { RealMirror } from '../components/RealMirror';
 import { Reflected } from '../components/Reflected';
 
 export function Hero() {
@@ -16,7 +15,7 @@ export function Hero() {
       <Panel tone="dusk" slot={bg ? 'hero-bg' : undefined} eager onImgError={() => setBgFailed(true)} className="hero__panel">
         {!bg && (
           <div className="hero__object" aria-hidden="true">
-            {reflection ? <MirrorPhoto src={reflection} /> : <MirrorObject />}
+            <RealMirror reflection={reflection} />
           </div>
         )}
         <Glass className="hero__card">

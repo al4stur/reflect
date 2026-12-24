@@ -53,16 +53,15 @@ export function suggest(profile: Profile, w: Weights, wearing: WardrobeItem, exp
       picks,
       tag,
       isNew: true,
-      reason: `Something new: “${tag}” barely appears in what you save. No verdict. Try it or don’t.`,
+      reason: `New for you: “${tag}”. No verdict.`,
     };
   }
   const tag = byWeight[0];
-  const share = Math.round((w[tag] ?? 0) * 38 + 6);
   return {
     picks,
     tag,
     isNew: false,
-    reason: `Leans on “${tag}”, which runs through about ${share}% of the looks you’ve saved.`,
+    reason: `Because you save a lot of “${tag}.”`,
   };
 }
 
