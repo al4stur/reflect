@@ -20,6 +20,8 @@ export const remote: Record<string, { id: string; by: string; w: number }> = {
   'hero-bg': { id: '1787421295573-d99b4b43cf25', by: 'sofia inductgroup', w: 2000 },
   room: { id: '1771610947362-ade3a22642f2', by: 'Clay Banks', w: 1800 },
   closet: { id: '1774301211236-dab64d553241', by: 'Ashish R. Mishra', w: 1600 },
+  fitting: { id: '1765150675228-be0a9b87f595', by: 'Laura Durán', w: 1800 },
+  'fitting-inside': { id: '1761682719858-5046d0cbbaae', by: 'Jason Leung', w: 1000 },
   store: { id: '1767968037382-8eb9c564339f', by: 'Polina Kuzovkova', w: 1600 },
   'persona-collector': { id: '1652590480678-ad2baa51f76c', by: 'Adele Shafiee', w: 900 },
   'persona-searcher': { id: '1574502482076-933de46e26eb', by: 'Pedram Normohamadian', w: 900 },
@@ -37,10 +39,6 @@ export const remote: Record<string, { id: string; by: string; w: number }> = {
   'pin-10': { id: '1542062700-9b61ccbc1696', by: 'Joshua Chun', w: 560 },
   'pin-11': { id: '1774532738214-6dab904e4d01', by: 'Ruben Mavarez', w: 560 },
   'pin-12': { id: '1556274232-62749405f5fe', by: 'Hannah Reding', w: 560 },
-  'look-archive': { id: '1612985767825-aeeb29e59607', by: 'Andrik Langfield', w: 900 },
-  'look-utility': { id: '1609600078461-4f1a5d65d850', by: 'Abiodun Ageh', w: 900 },
-  'look-romantic': { id: '1715731118312-e0a1491c13e0', by: 'Sierra Koder', w: 900 },
-  'look-weekend': { id: '1628591433457-8772481bb8df', by: 'Mohammad reza Razmpour', w: 900 },
 };
 
 const unsplash = (id: string, w: number) =>

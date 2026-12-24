@@ -2,7 +2,7 @@
 export const models = [
   { name: 'Home mirror', how: 'One-time purchase, priced like furniture.', mustBeTrue: 'People pay furniture prices for it.', status: 'Unvalidated' },
   { name: 'Membership', how: 'Ongoing software and new sources.', mustBeTrue: 'Still useful after month one.', status: 'Unvalidated' },
-  { name: 'Retail mirrors', how: 'Leased to stores, monthly fee.', mustBeTrue: 'It lifts try-ons and sales.', status: 'Unvalidated' },
+  { name: 'Fitting rooms', how: 'Mirrors plus RFID readers, sold to stores with a monthly fee.', mustBeTrue: 'Extra sales and less loss cover the cost.', status: 'Unvalidated' },
   { name: 'Licensing', how: 'The taste engine, licensed to brands.', mustBeTrue: 'It beats what platforms already have.', status: 'Furthest away' },
 ];
 

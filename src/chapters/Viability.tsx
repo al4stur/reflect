@@ -1,21 +1,8 @@
-import type { ReactNode } from 'react';
 import { challenges, landscape, models, openQuestions, roadmap } from '../content/viability';
 import { privacyQuestions } from '../content/privacy';
 import { ChapterMark } from '../components/ChapterMark';
+import { Fold } from '../components/Fold';
 import { Claim } from '../components/Claim';
-
-function Fold({ title, hint, children, open }: { title: ReactNode; hint: string; children: ReactNode; open?: boolean }) {
-  return (
-    <details className="fold" open={open}>
-      <summary>
-        <span className="fold__title">{title}</span>
-        <span className="fold__hint">{hint}</span>
-        <span className="fold__icon" aria-hidden="true" />
-      </summary>
-      <div className="fold__body">{children}</div>
-    </details>
-  );
-}
 
 function Landscape() {
   return (

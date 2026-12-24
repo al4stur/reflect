@@ -3,7 +3,6 @@ import { Claim } from '../components/Claim';
 import { Panel } from '../components/Panel';
 import { Glass } from '../components/Glass';
 import { Steps } from '../components/Steps';
-import { MirrorSimulator } from '../sim/MirrorSimulator';
 
 const sources = [
   { name: 'Pinterest', status: 'Works today', ok: true },
@@ -69,7 +68,6 @@ export function Behind() {
         <p className="note"><Claim kind="research">Checked Dec 2026</Claim></p>
       </div>
 
-      <MirrorSimulator />
     </section>
   );
 }
