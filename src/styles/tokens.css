@@ -1,0 +1,26 @@
+/* Color, type and spacing tokens. Change the look of the whole site here. */
+:root {
+  --black: #000000;
+  --ink: #f4f4f2;          /* headlines */
+  --soft: #9b9b98;         /* body copy */
+  --faint: #5f5f5c;        /* captions */
+  --line: rgba(255, 255, 255, 0.1);
+  --lamp: #e9b98a;         /* the REFLECT voice: labels on glass cards */
+  --edge: #8cc0b3;         /* mirror-edge green: focus, active states */
+
+  --sans: 'Hanken Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --serif: 'Bodoni Moda', 'Bodoni 72', Didot, 'Times New Roman', serif;
+
+  --t-xs: 0.8125rem;
+  --t-sm: 0.9375rem;
+  --t-body: 1.125rem;
+  --t-lg: clamp(1.125rem, 1.4vw, 1.3125rem);
+  --t-xl: clamp(1.5rem, 2.2vw, 1.875rem);
+  --t-2xl: clamp(2.2rem, 4.2vw, 3.75rem);
+  --t-3xl: clamp(2.8rem, 6.4vw, 6.25rem);
+
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --radius: clamp(20px, 2.4vw, 36px);
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  color-scheme: dark;
+}
