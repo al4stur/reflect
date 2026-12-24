@@ -11,7 +11,6 @@ export function MirrorSimulator() {
   const profile = profiles.find((p) => p.id === pid)!;
   const [weights, setWeights] = useState<Weights>(profile.descriptors);
   const [awake, setAwake] = useState(false);
-  const [closed, setClosed] = useState(false);
   const [fresh, setFresh] = useState(false);
   const [seed, setSeed] = useState(0);
   const [toast, setToast] = useState<string | null>(null);
@@ -48,16 +47,14 @@ export function MirrorSimulator() {
         <RealMirror
           reflection={photo(profile.look.photo)}
           awake={awake}
-          cameraOn={awake && !closed}
-          shutterClosed={closed}
+          cameraOn={awake}
           onWake={() => setAwake((v) => !v)}
-          onShutter={() => setClosed((v) => !v)}
           className="sim__mirror"
         >
           <AnimatePresence mode="wait">
             {awake && (
               <motion.div
-                key={`${pid}-${seed}-${closed}-${fresh}`}
+                key={`${pid}-${seed}-${fresh}`}
                 className="sim__card"
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -65,9 +62,7 @@ export function MirrorSimulator() {
                 transition={{ duration: 0.3 }}
                 aria-live="polite"
               >
-                {closed ? (
-                  <p className="sim__seen">Camera covered. I can’t see.</p>
-                ) : (
+                {(
                   <>
                     <p className="sim__seen">I see a {wearing.name}.</p>
                     <p className="sim__try">Try: {s.picks.map((p) => p.name.replace(/ \(.*\)/, '')).join(', ')}</p>
@@ -88,7 +83,7 @@ export function MirrorSimulator() {
       <p className="sim__foot" aria-live="polite">
         {toast ?? <>Your style: {top3.join(', ')}</>}
       </p>
-      <p className="note sim__note">Simulation. Invented profiles. The strip wakes it; the top covers the camera.</p>
+      <p className="note sim__note">Simulation with invented profiles. The glow at the top means the camera is on.</p>
     </div>
   );
 }

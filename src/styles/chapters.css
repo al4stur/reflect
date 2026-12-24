@@ -48,7 +48,7 @@
 .hero__panel { height: calc(100vh - 4.25rem - 4.5rem); height: calc(100svh - 4.25rem - 4.5rem); min-height: 520px; }
 .hero__panel::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent 60%), linear-gradient(to right, rgba(0, 0, 0, 0.35), transparent 50%); }
 .hero__object { position: absolute; right: 12%; bottom: 0; height: 88%; aspect-ratio: 0.42; z-index: 0; color: #000; }
-.hero__object .hero__card { top: 18%; right: calc(12% + 15vw); width: min(21rem, 40%); }
+.hero__card { top: 7%; right: 4%; width: min(21rem, 40%); }
 .hero__copy { position: absolute; z-index: 3; left: clamp(1.5rem, 4vw, 4rem); bottom: clamp(1.5rem, 5vh, 3.5rem); max-width: 52rem; }
 .hero__title { color: #fff; }
 .hero__lede { margin-top: 0.75rem; font-size: var(--t-lg); color: rgba(255, 255, 255, 0.78); }

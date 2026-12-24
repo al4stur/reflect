@@ -1,7 +1,7 @@
 // Chapter 07. The privacy principles.
 export const articles = [
-  { title: 'Physical shutter.', body: 'Closed means can’t see. Not won’t. Can’t.' },
-  { title: 'Hard-wired light.', body: 'Camera on, light on.' },
+  { title: 'A shutter behind the glass.', body: 'The camera is hidden. A real shutter inside closes when it sleeps.' },
+  { title: 'A light that can’t lie.', body: 'Camera on, soft glow on. Hard-wired.' },
   { title: 'Off until touched.', body: 'No mic. No wake word.' },
   { title: 'Images stay home.', body: 'Processed in the room. Never uploaded.' },
   { title: 'You own the profile.', body: 'Edit it, export it, delete it.' },

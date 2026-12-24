@@ -5,14 +5,14 @@ export type GarmentShape =
 /** How sure the site is about a statement. Shown as a small marker. */
 export type ClaimKind = 'observation' | 'assumption' | 'research' | 'proposed' | 'hypothetical' | 'future';
 
+/** A saved post in the moodboard. Accounts are fictional. */
 export interface Pin {
   id: string;
-  shape: GarmentShape;
+  /** Photo slot (see content/images.ts). */
+  slot: string;
+  handle: string;
+  likes: string;
+  caption: string;
+  /** Color shown while the photo loads. */
   bg: string;
-  fg: string;
-  accent: string;
-  /** The note someone might write when saving it. */
-  note: string;
-  /** Photo slot in src/assets/photos, e.g. 'pin-01'. Falls back to the drawing. */
-  slot?: string;
 }

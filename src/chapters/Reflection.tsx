@@ -8,8 +8,8 @@ import { Glass } from '../components/Glass';
 import { Steps } from '../components/Steps';
 
 const parts: { id: MirrorPart; title: ReactNode; body: string; card: string }[] = [
-  { id: 'shutter', title: <>A shutter you can <mark>feel.</mark></>, body: 'Slide it shut. The lens is blocked.', card: 'Shutter closed. I can’t see.' },
-  { id: 'light', title: <>A light that <mark>can’t lie.</mark></>, body: 'Camera on means light on. Hard-wired.', card: 'Camera on. Light on.' },
+  { id: 'camera', title: <>A camera you’ll <mark>never see.</mark></>, body: 'Hidden behind the glass. Off until you touch it.', card: 'Asleep. Just a mirror.' },
+  { id: 'light', title: <>One light, <mark>only when it looks.</mark></>, body: 'A soft glow in the frame means the camera is on.', card: 'Camera on. Light on.' },
   { id: 'wake', title: <>Wakes only <mark>when touched.</mark></>, body: 'No microphone. No wake word.', card: 'Good morning. What are we wearing?' },
   { id: 'display', title: <>Words <mark>behind the glass.</mark></>, body: 'Low on the mirror. Never over your face.', card: 'Your oat knit, with the wide trousers.' },
   { id: 'compute', title: <>A brain <mark>in the base.</mark></>, body: 'Processed in the room. Nothing uploaded.', card: 'Done. Nothing left this room.' },
@@ -34,7 +34,6 @@ export function Reflection() {
                 reflection={photo('room')}
                 active={parts[i].id}
                 cameraOn={parts[i].id === 'light'}
-                shutterClosed={parts[i].id === 'shutter'}
               >
                 {parts[i].id === 'display' && <p className="reflection__glasstext">Oat knit + wide trousers?</p>}
               </RealMirror>

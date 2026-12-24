@@ -37,7 +37,7 @@ export function Observation() {
               {[0, 1, 2].map((c) => (
                 <div key={c} className={`observe__col observe__col--${c}`}>
                   {feed.filter((_, k) => k % 3 === c).map((p, k) => (
-                    <PinTile key={`${p.id}-${k}`} pin={p} showNote={c === 1 && k % 3 === 0} />
+                    <PinTile key={`${p.id}-${k}`} pin={p} />
                   ))}
                 </div>
               ))}
